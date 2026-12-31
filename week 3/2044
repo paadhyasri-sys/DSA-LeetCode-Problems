@@ -1,0 +1,23 @@
+class Solution {
+    public int countMaxOrSubsets(int[] nums) {
+        int maxOR = 0;
+
+        for (int num : nums) {
+            maxOR |= num;
+        }
+
+        return solve(nums, 0, 0, maxOR);
+    }
+
+    public int solve(int[] nums, int index, int currentOR, int maxOR) {
+        if (index == nums.length) {
+            return currentOR == maxOR ? 1 : 0;
+        }
+
+        int include = solve(nums, index + 1, currentOR | nums[index], maxOR);
+
+        int exclude = solve(nums, index + 1, currentOR, maxOR);
+
+        return include + exclude;
+    }
+}
